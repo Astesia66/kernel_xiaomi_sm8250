@@ -384,7 +384,11 @@ static int _sde_connector_get_default_dither_cfg_v1(
 
 	memcpy(&dither_cfg->matrix, dither_matrix,
 			sizeof(u32) * DITHER_MATRIX_SZ);
-	dither_cfg->temporal_en = 0;
+	/*
+	 * Vary the pattern each frame so the eye averages in-between levels
+	 * under the DC dimming layer.
+	 */
+	dither_cfg->temporal_en = 1;
 	return 0;
 }
 
